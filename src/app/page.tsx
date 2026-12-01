@@ -14,10 +14,10 @@ export default async function Home() {
   try {
     const [homeRes, newsRes] = await Promise.all([
       fetch(`${process.env.NEXT_PUBLIC_IMPLAN_CMS}/home-page?populate=deep`, {
-        next: { revalidate: 3600 },
+        next: { revalidate: 300 },
       }),
       fetch(`${process.env.NEXT_PUBLIC_IMPLAN_CMS}/entries?sort[0]=destacado:desc&sort[1]=fechaPublicacion:desc&pagination[limit]=4&populate=*`, {
-        next: { revalidate: 3600 },
+        next: { revalidate: 300 },
       })
     ]);
 
