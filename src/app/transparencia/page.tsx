@@ -5,6 +5,8 @@ import Links from './components/Links_Cards';
 import ExternalLinksCarousel from './components/ExternalLinksCarousel';
 import FreshDivider from '../components/FreshDivider';
 
+export const revalidate = 86400;
+
 export const metadata: Metadata = {
   title: 'Transparencia'
 };
