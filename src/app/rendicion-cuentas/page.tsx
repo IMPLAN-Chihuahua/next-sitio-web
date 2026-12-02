@@ -9,6 +9,8 @@ import { RendicionDeCuentasPage } from './definitions';
 import { TransparenciaBreadcrumbs } from '../transparencia/components/Breadcrumbs';
 
 
+export const revalidate = 86400;
+
 export const metadata: Metadata = {
   title: 'Rendición de cuentas'
 };

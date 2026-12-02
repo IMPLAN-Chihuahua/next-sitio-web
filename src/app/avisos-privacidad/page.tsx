@@ -7,6 +7,8 @@ import { TransparenciaBreadcrumbs } from "../transparencia/components/Breadcrumb
 
 
 
+export const revalidate = 86400;
+
 export default async function AvisoPrivacidadPage() {
   const queryParams = qs.stringify({
     sort: ['orden:asc'],
