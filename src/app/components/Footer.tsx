@@ -12,9 +12,7 @@ export default async function Footer() {
   let data: FooterType | null = null;
 
   try {
-    const res = await fetch(`${process.env.NEXT_PUBLIC_IMPLAN_CMS}/footer?populate[0]=logo&populate[1]=grupos&populate[2]=grupos.enlaces`, {
-      next: { revalidate: 1000 },
-    });
+    const res = await fetch(`${process.env.NEXT_PUBLIC_IMPLAN_CMS}/footer?populate[0]=logo&populate[1]=grupos&populate[2]=grupos.enlaces`);
     const json = await res.json();
     data = json.data as FooterType;
   } catch (err) {

@@ -12,6 +12,8 @@ import { TransparenciaBreadcrumbs } from "../transparencia/components/Breadcrumb
 
 
 
+export const revalidate = 86400;
+
 export default async function UnidadTransparenciaPage() {
   const params = qs.stringify({
     populate: ['equipo', 'equipo.miembro']

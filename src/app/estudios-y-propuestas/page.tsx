@@ -7,6 +7,8 @@ import { Suspense } from "react";
 import { Metadata } from "next";
 
 
+export const revalidate = 86400;
+
 export const metadata: Metadata = {
   title: 'Estudios y propuestas'
 };

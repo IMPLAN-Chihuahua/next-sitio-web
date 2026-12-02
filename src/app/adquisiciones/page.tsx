@@ -16,38 +16,39 @@ import { SubastasTable } from "./components/SubastasTable";
 import { visuallyHidden } from '@mui/utils';
 import { TransparenciaBreadcrumbs } from "../transparencia/components/Breadcrumbs";
 
-const queryForPage = qs.stringify({
-  populate: '*'
-})
-
-const queryForAdquisiciones = qs.stringify({
-  populate: '*',
-  filters: {
-    $and: [{
-      fechaResolucion: {
-        $gte: formatISO(new Date(new Date().getFullYear(), 0, 1), { representation: 'date' }),
-        $lte: formatISO(new Date(new Date().getFullYear(), 11, 31), { representation: 'date' })
-      }
-    }]
-  }
-}, {
-  encodeValuesOnly: true
-})
-
-const queryForSubastas = qs.stringify({
-  populate: '*',
-  filters: {
-    $and: [{
-      createdAt: {
-        $gte: formatISO(new Date(new Date().getFullYear(), 0, 1), { representation: 'date' }),
-        $lte: formatISO(new Date(new Date().getFullYear(), 11, 31), { representation: 'date' })
-      }
-    }]
-  }
-}, { encodeValuesOnly: true })
-
+export const revalidate = 360;
 
 export default async function LicitacionesPage() {
+  const queryForPage = qs.stringify({
+    populate: '*'
+  })
+
+  const queryForAdquisiciones = qs.stringify({
+    populate: '*',
+    filters: {
+      $and: [{
+        fechaResolucion: {
+          $gte: formatISO(new Date(new Date().getFullYear(), 0, 1), { representation: 'date' }),
+          $lte: formatISO(new Date(new Date().getFullYear(), 11, 31), { representation: 'date' })
+        }
+      }]
+    }
+  }, {
+    encodeValuesOnly: true
+  })
+
+  const queryForSubastas = qs.stringify({
+    populate: '*',
+    filters: {
+      $and: [{
+        createdAt: {
+          $gte: formatISO(new Date(new Date().getFullYear(), 0, 1), { representation: 'date' }),
+          $lte: formatISO(new Date(new Date().getFullYear(), 11, 31), { representation: 'date' })
+        }
+      }]
+    }
+  }, { encodeValuesOnly: true })
+
   const pageReq = await fetch(`${process.env.NEXT_PUBLIC_IMPLAN_CMS}/licitaciones-page?${queryForPage}`);
   const adquisicionesReq = await fetch(`${process.env.NEXT_PUBLIC_IMPLAN_CMS}/adquisiciones-directas?${queryForAdquisiciones}`)
   const subastasReq = await fetch(`${process.env.NEXT_PUBLIC_IMPLAN_CMS}/subastas?${queryForSubastas}`)

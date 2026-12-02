@@ -6,6 +6,8 @@ import { TransparenciaBreadcrumbs } from "../transparencia/components/Breadcrumb
 
 
 
+export const revalidate = 86400;
+
 export default function ConveniosPage() {
   const pageTitle = "Convenios del Instituto"
   return (

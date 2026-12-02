@@ -6,6 +6,8 @@ import CartografiaTiles from './components/Tiles';
 import { Suspense } from 'react';
 import { MDXRemote } from 'next-mdx-remote-client/rsc';
 
+export const revalidate = 86400;
+
 export const metadata: Metadata = {
   title: 'Cartografía'
 };
